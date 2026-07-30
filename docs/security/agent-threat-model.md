@@ -1,50 +1,22 @@
 # Agent Threat Model
 
-## Assets
+The machine-readable source is `.agentic/policy.yaml`. It maps each threat to:
 
-- source code and proprietary data;
-- developer credentials;
-- customer data;
-- CI/CD authority;
-- package publishing rights;
-- cloud and production access.
+- protected assets;
+- required controls;
+- an actual enforcement layer;
+- deterministic tests;
+- an owner;
+- explicit residual risk when enforcement is unavailable.
 
-## Untrusted inputs
+Run:
 
-- repository content;
-- issue and PR text;
-- logs;
-- webpages;
-- package metadata;
-- MCP/plugin output;
-- generated code;
-- pasted commands.
+```text
+agentic-kit policy lint
+```
 
-## Threats
-
-- prompt injection;
-- secret exfiltration;
-- destructive command;
-- malicious dependency;
-- unauthorized external side effect;
-- privilege escalation;
-- poisoned hook/plugin;
-- data corruption;
-- false evidence.
-
-## Controls
-
-- sandbox/container;
-- read-only roles;
-- deny rules;
-- network restriction;
-- short-lived scoped credentials;
-- reviewed hooks/plugins;
-- deterministic CI;
-- audit log;
-- independent review;
-- rollback and backups.
-
-## Residual risk
-
-Permission configuration is not a substitute for OS/infrastructure isolation.
+The linter rejects dangerous unacknowledged capabilities, permission bypass,
+unpinned integrations, unacknowledged external-write integrations and production
+credentials. A required control without enforcement fails unless residual risk
+is explicit. Prose, regex command guards and permission prompts are not treated
+as OS security boundaries.

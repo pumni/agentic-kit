@@ -3,22 +3,21 @@
 ## Prerequisites
 
 - Git
-- Project runtime/toolchain
-- Package manager
-- Local services or containers
+- Rust stable toolchain
 - No production credentials
 
 ## Setup
 
 ```bash
-./scripts/agent-doctor
-./scripts/bootstrap
+cargo build
+cargo run -- validate
+cargo run -- doctor
 ```
 
 ## Baseline verification
 
 ```bash
-./scripts/verify
+cargo run -- verify --profile handoff
 ```
 
 ## Troubleshooting

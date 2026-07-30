@@ -1,0 +1,15 @@
+{
+  "$schema": "https://opencode.ai/v2/config.json",
+  "permissions": [
+    {
+      "action": "shell",
+      "effect": "ask",
+      "resource": "*"
+    },
+    {
+      "action": "edit",
+      "effect": "allow",
+      "resource": "*"
+    }
+  ]
+}

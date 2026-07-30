@@ -4,10 +4,10 @@
 
 | Layer | Purpose | Command |
 |---|---|---|
-| Unit | Pure logic and local contracts | Configure in `scripts/project-commands.conf` |
-| Contract | Boundary compatibility | Configure |
-| Integration | Components and real adapters | Configure |
-| End-to-end | User-visible flow | Configure |
+| Unit | Pure logic and local contracts | `cargo test --lib` |
+| Contract | Schema and adapter compatibility | `cargo test --all-targets` |
+| Integration | CLI, runner, migration, and evidence | `cargo test --all-targets` |
+| End-to-end | Canonical handoff profile | `cargo run -- verify --profile handoff` |
 
 ## Bug fixes
 

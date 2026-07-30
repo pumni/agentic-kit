@@ -1,0 +1,34 @@
+name: Compatibility
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  adapters:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - tool: claude
+            channel: tested
+            test: claude
+          - tool: codex
+            channel: tested
+            test: codex
+          - tool: opencode
+            channel: stable
+            test: opencode_dialects
+          - tool: opencode
+            channel: experimental-v2
+            test: opencode_v2
+    name: ${{ matrix.tool }} (${{ matrix.channel }})
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo run --locked -p agentic-kit-cli -- compatibility check
+      - run: cargo test --locked "adapters::tests::${{ matrix.test }}"

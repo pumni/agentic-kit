@@ -20,6 +20,7 @@ node_modules/
 venv/
 __pycache__/
 target/
+.agentic/evidence/
 dist/
 build/
 coverage/
@@ -27,3 +28,7 @@ coverage/
 .mypy_cache/
 .ruff_cache/
 .turbo/
+.tmp-verification-tests.*
+.tmp-cargo/
+.tmp-openai-docs/
+.tmp-opencode-config/

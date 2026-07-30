@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentic-kit.dev/schemas/evidence.schema.json",
+  "title": "Agentic Kit Evidence Bundle",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "taskId",
+    "repository",
+    "environment",
+    "configSha256",
+    "policySha256",
+    "checks",
+    "result",
+    "claims"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "taskId": { "type": "string" },
+    "repository": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["head", "diffSha256", "dirty"],
+      "properties": {
+        "head": { "type": "string" },
+        "base": { "type": ["string", "null"] },
+        "diffSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "dirty": { "type": "boolean" }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["os", "arch", "kitVersion"],
+      "properties": {
+        "os": { "type": "string" },
+        "arch": { "type": "string" },
+        "agentHarness": { "type": ["string", "null"] },
+        "harnessVersion": { "type": ["string", "null"] },
+        "kitVersion": { "type": "string" }
+      }
+    },
+    "configSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "policySha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "argv", "exitCode", "durationMs", "stdout", "stderr", "result"],
+        "properties": {
+          "id": { "type": "string" },
+          "argv": { "type": "array", "items": { "type": "string" } },
+          "exitCode": { "type": ["integer", "null"] },
+          "durationMs": { "type": "integer", "minimum": 0 },
+          "stdout": { "type": "string" },
+          "stderr": { "type": "string" },
+          "result": { "enum": ["passed", "failed", "timed_out", "cancelled"] }
+        }
+      }
+    },
+    "result": { "enum": ["passed", "failed"] },
+    "claims": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["assumptions", "unverified", "residualRisk"],
+      "properties": {
+        "assumptions": { "type": "array", "items": { "type": "string" } },
+        "unverified": { "type": "array", "items": { "type": "string" } },
+        "residualRisk": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

@@ -1,8 +1,0 @@
-#!/usr/bin/env bash
-
-set -euo pipefail
-# shellcheck source=scripts/lib/common.sh
-source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib/common.sh"
-
-run_if_configured "Bootstrap" "${BOOTSTRAP_COMMAND:-}"
-echo "Bootstrap completed."

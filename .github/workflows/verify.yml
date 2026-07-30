@@ -9,14 +9,26 @@ permissions:
   contents: read
 
 jobs:
-  verify:
-    runs-on: ubuntu-latest
+  rust:
+    name: Rust (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
-      - name: Configure project toolchain
-        run: |
-          echo "Replace this step with language/runtime setup."
-      - name: Bootstrap
-        run: ./scripts/bootstrap
-      - name: Verify
-        run: ./scripts/verify
+      - name: Toolchain
+        run: rustup show active-toolchain
+      - name: Format
+        run: cargo fmt --all -- --check
+      - name: Clippy
+        run: cargo clippy --all-targets -- -D warnings
+      - name: Policy
+        run: cargo run -p agentic-kit-cli -- policy lint
+      - name: Eval corpus
+        run: cargo run -p agentic-kit-cli -- eval validate
+      - name: Compatibility registry
+        run: cargo run -p agentic-kit-cli -- compatibility check
+      - name: Test
+        run: cargo test --all-targets

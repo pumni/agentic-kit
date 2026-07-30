@@ -1,0 +1,27 @@
+version: 1
+
+profiles:
+  local-coding:
+    filesystem: workspace
+    network: deny
+    external_write: deny
+    destructive_actions: deny
+
+threats:
+  generated-config-drift:
+    assets: [vendor-config]
+    controls:
+      - id: render-check
+        enforcement: deterministic-hook
+    tests: [policy/render-check]
+    owner: maintainers
+
+  external-side-effects:
+    assets: [repository-authority, release-authority]
+    controls:
+      - id: deny-external-write
+        enforcement: native-permission
+      - id: protected-release
+        enforcement: protected-environment
+    tests: [policy/no-external-write, policy/protected-release]
+    owner: maintainers

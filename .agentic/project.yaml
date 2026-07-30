@@ -1,0 +1,44 @@
+version: 1
+
+project:
+  name: agentic-kit
+  instructions: AGENTS.md
+
+checks:
+  format:
+    argv: ["cargo", "fmt", "--all", "--", "--check"]
+    required: true
+    timeout: 2m
+
+  lint:
+    argv: ["cargo", "clippy", "--all-targets", "--", "-D", "warnings"]
+    required: true
+    timeout: 5m
+
+  policy:
+    argv: ["cargo", "run", "-p", "agentic-kit-cli", "--", "policy", "lint"]
+    required: true
+    timeout: 2m
+
+  eval-corpus:
+    argv: ["cargo", "run", "-p", "agentic-kit-cli", "--", "eval", "validate"]
+    required: true
+    timeout: 2m
+
+  compatibility:
+    argv: ["cargo", "run", "-p", "agentic-kit-cli", "--", "compatibility", "check"]
+    required: true
+    timeout: 2m
+
+  unit:
+    argv: ["cargo", "test", "--all-targets"]
+    required: true
+    timeout: 10m
+
+profiles:
+  targeted:
+    checks: [unit]
+
+  handoff:
+    checks: [format, lint, policy, eval-corpus, compatibility, unit]
+    require_clean_exit: true

@@ -1,96 +1,99 @@
-# Agentic Kit
+# Agentic Kit v2
 
-Bộ khung repository để làm việc an toàn và có hệ thống với **Claude Code**, **Codex CLI** và **OpenCode**.
+Agentic Kit is a vendor-independent repository control layer for coding agents.
+It defines project commands, capability policy, deterministic verification, and
+machine evidence, then renders only the native configuration required by selected tools.
 
-Phiên bản này ưu tiên:
+It does not implement an agent runtime, orchestrator, worktree manager, sandbox,
+permission prompt system, or generic code reviewer.
 
-- repository là nguồn tri thức chính;
-- một task run cho một outcome rõ ràng;
-- kiểm chứng bằng command có exit code;
-- quyền tối thiểu và network bị giới hạn mặc định;
-- review độc lập với implementation;
-- worktree cho các luồng chỉnh code song song;
-- skills cho quy trình lặp lại;
-- hooks và CI cho invariant bắt buộc;
-- evidence thay cho lời khẳng định “đã xong”.
-
-## Bắt đầu
-
-1. Copy các file trong kit này vào root repository.
-2. Thay mọi đoạn `<...>` bằng thông tin dự án thật.
-3. Chỉnh các command trong `scripts/project-commands.conf`.
-4. Chạy:
-
-   ```bash
-   ./scripts/agent-doctor
-   ./scripts/bootstrap
-   ./scripts/verify
-   ```
-
-5. Review kỹ các file cấu hình trước khi commit:
-
-   - `.claude/settings.json`
-   - `.codex/config.toml`
-   - `opencode.json`
-   - mọi hook, plugin và MCP server
-
-## Cấu trúc chính
+## Build
 
 ```text
-AGENTS.md                    Hướng dẫn chung cho agent
-CLAUDE.md                    Entry point riêng cho Claude Code
-.claude/                     Permission, subagent, hook và skill Claude Code
-.codex/                      Config, custom agent và skill Codex
-.opencode/                   Agent, command và skill OpenCode
-opencode.json                Permission baseline OpenCode
-docs/                        Kiến trúc, workflow, plan và runbook
-scripts/                     Bootstrap, verification và worktree utilities
-.github/                     CI, issue và pull request templates
-examples/                    Automation mẫu không tự kích hoạt
+cargo build --release
+cargo test --all-targets
 ```
 
-## Triết lý sử dụng
+The resulting executable is `agentic-kit`.
 
-Workflow mặc định:
+## Initialize a project
 
 ```text
-Classify risk
-→ prepare environment
-→ explore just enough
-→ choose planning depth
-→ implement incrementally
-→ verify continuously
-→ produce evidence
-→ independent review
-→ deterministic CI
-→ human decision
+agentic-kit init --tools codex
 ```
 
-Không dùng multi-agent như mặc định. Chỉ phân tách khi công việc độc lập và mỗi nhánh có ownership rõ.
+The initial verification check deliberately references
+`agentic-kit-unconfigured-check`. Replace it with the project's real structured
+`argv` before verification can pass:
 
-## Các file cần tuỳ biến ngay
+```yaml
+checks:
+  unit:
+    argv: ["cargo", "test", "--all-targets"]
+    required: true
+    timeout: 10m
+```
 
-- `AGENTS.md`
-- `ARCHITECTURE.md`
-- `docs/agent-guide.md`
-- `scripts/project-commands.conf`
-- `.claude/settings.json`
-- `.codex/config.toml`
-- `opencode.json`
+Then run:
 
-## Lưu ý bảo mật
+```text
+agentic-kit validate
+agentic-kit doctor
+agentic-kit policy lint
+agentic-kit render --check
+agentic-kit verify --profile handoff
+```
 
-Cấu hình trong kit là baseline, không phải security boundary hoàn chỉnh.
+## Migration
 
-- Không commit secret.
-- Không cấp production credential cho coding agent thông thường.
-- Không chạy hook hoặc plugin từ repository lạ trước khi review.
-- Không bật full filesystem/network access chỉ để giảm số approval.
-- Những thao tác irreversible phải đi qua executor riêng và human approval.
+Migration is dry-run by default:
 
-## Tài liệu kèm theo
+```text
+agentic-kit migrate
+agentic-kit migrate --apply
+```
 
-- `docs/REPORT.md`: báo cáo nền tảng.
-- `docs/workflows/standard-task-run.md`: SOP thực thi task.
-- `docs/security/agent-threat-model.md`: threat model.
-- `docs/quality/evaluation.md`: cách đánh giá agent và workflow.
+Shell fragments, locally modified files, and unsupported capability mappings
+require explicit manual resolution. Generated cleanup is also dry-run-first:
+
+```text
+agentic-kit clean
+agentic-kit clean --apply
+```
+
+Optional domain behavior is installed explicitly and rendered through the
+selected vendor adapters:
+
+```text
+agentic-kit pack add database-migration
+agentic-kit render
+```
+
+## Repository layout
+
+```text
+.agentic/                 Canonical project, policy, lock, and evidence
+crates/agentic-kit-cli/   Rust CLI
+schemas/                  Public versioned schemas
+compatibility/            Tool/version/dialect support registry
+packs/                    Optional domain-specific packs
+fixtures/ and evals/      Compatibility fixtures and executable evaluation
+docs/                     Architecture, plans, and runbooks
+```
+
+Generated vendor config is conditional. Projects that do not select Claude,
+Codex, or OpenCode do not receive those tools' files.
+
+## Evaluation
+
+`agentic-kit eval validate` validates the representative task corpus.
+`agentic-kit eval compare --observations <path>` requires a complete four-profile
+matrix before reporting accepted-change rate, time, intervention, rework,
+escaped-defect, false-positive and unverified-claim metrics.
+
+## Release and compatibility
+
+Tagged releases build native archives on Linux, macOS and Windows, include a
+CycloneDX SBOM and SHA-256 checksum, and receive GitHub build-provenance
+attestations. Compatibility fixtures run weekly; support and deprecation rules
+are defined in `docs/compatibility-policy.md`.

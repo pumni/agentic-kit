@@ -1,35 +1,24 @@
-# Agent Workflow Evaluation
+# Executable Evaluation
 
-## Do not measure
+`evals/corpus.yaml` defines nine representative tasks over Go, TypeScript,
+Python and monorepo fixtures.
 
-- lines of code;
-- number of agent messages;
-- raw number of review comments.
+```text
+agentic-kit eval validate
+agentic-kit eval compare --observations observations.yaml
+```
 
-## Measure
+Comparison requires every task under all four profiles:
 
-- time to verified change;
-- accepted change rate;
-- human interventions;
-- rework rate;
-- escaped defects;
-- valid review findings;
-- false-positive rate;
-- cost per accepted task;
-- rollback rate;
-- unverified claims.
+- native tool only;
+- native plus repository instructions;
+- native plus Agentic Kit core;
+- native plus the relevant optional pack.
 
-## Task corpus
+The report measures accepted-change rate, time, human intervention, rework,
+escaped defects, false-positive findings and unverified claims. Token and cost
+totals are included only when every observation supplies them. Missing or
+duplicate matrix cells fail closed.
 
-Maintain representative historical tasks:
-
-- small bug;
-- feature;
-- refactor;
-- dependency upgrade;
-- migration;
-- security change;
-- UI flow;
-- documentation.
-
-Hold repository revision, environment, prompt, permissions and evaluator constant when comparing models or harnesses.
+Do not ship a custom skill or agent based only on intuition; require a measured
+improvement over the native and core profiles.

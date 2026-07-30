@@ -3,9 +3,9 @@
 ## Before editing
 
 - Đọc `AGENTS.md`.
-- Chạy `./scripts/agent-doctor`.
+- Chạy `cargo run -p agentic-kit-cli -- doctor`.
 - Xác nhận baseline hiện tại.
-- Tạo branch hoặc worktree riêng.
+- Dùng branch hoặc worktree theo workflow Git/tool native của nhóm.
 
 ## Branch naming
 
@@ -26,7 +26,8 @@ agent/<task-id>-<short-name>
 
 ## Pull request evidence
 
-Dùng `.github/PULL_REQUEST_TEMPLATE.md`.
+Đính kèm evidence bundle từ `.agentic/evidence/` và phân biệt machine facts với
+assumptions, unverified items và residual risk.
 
 ## Architecture decisions
 

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentic-kit.dev/schemas/eval-observations.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "observations"],
+  "properties": {
+    "version": { "const": 1 },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "taskId",
+          "profile",
+          "accepted",
+          "durationMs",
+          "humanInterventions",
+          "reworkCount",
+          "escapedDefects",
+          "falsePositiveFindings",
+          "unverifiedClaims"
+        ],
+        "properties": {
+          "taskId": { "type": "string", "minLength": 1 },
+          "profile": {
+            "enum": [
+              "native-tool-only",
+              "native-plus-agents",
+              "native-plus-kit-core",
+              "native-plus-kit-pack"
+            ]
+          },
+          "accepted": { "type": "boolean" },
+          "durationMs": { "type": "integer", "minimum": 0 },
+          "humanInterventions": { "type": "integer", "minimum": 0 },
+          "reworkCount": { "type": "integer", "minimum": 0 },
+          "escapedDefects": { "type": "integer", "minimum": 0 },
+          "falsePositiveFindings": { "type": "integer", "minimum": 0 },
+          "unverifiedClaims": { "type": "integer", "minimum": 0 },
+          "tokens": { "type": "integer", "minimum": 0 },
+          "costMicrousd": { "type": "integer", "minimum": 0 }
+        }
+      }
+    }
+  }
+}

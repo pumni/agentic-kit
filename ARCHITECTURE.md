@@ -2,7 +2,8 @@
 
 ## System purpose
 
-`<Mô tả hệ thống, người dùng và outcome chính.>`
+Agentic Kit v2 là Rust CLI và specification độc lập vendor để chuẩn hóa repository
+contract, capability policy, deterministic verification và evidence.
 
 ## Context diagram
 
@@ -17,7 +18,10 @@ flowchart LR
 
 | Component | Responsibility | Owns data | Public contract |
 |---|---|---|---|
-| `<component>` | `<responsibility>` | `<data>` | `<API/events>` |
+| Specification | Parse và validate canonical YAML/schema | Project, policy, task contracts | `.agentic/`, `schemas/` |
+| Runner and evidence | Execute structured argv and record facts | Logs and evidence bundles | CLI commands |
+| Adapter framework | Map enforceable policy to native config | Generated files and lock hashes | `render` |
+| Migration and scaffold | Initialize and safely migrate projects | Migration report | `init`, `migrate`, `clean` |
 
 ## Dependency direction
 
@@ -33,17 +37,18 @@ Chi tiết: `docs/architecture/dependency-rules.md`.
 
 ## Runtime entry points
 
-- `<entry point>`
-- `<worker>`
-- `<scheduled job>`
+- `agentic-kit validate`
+- `agentic-kit doctor`
+- `agentic-kit verify`
+- `agentic-kit render`
 
 ## Data flow
 
-1. `<input>`
-2. `<validation>`
-3. `<application operation>`
-4. `<persistence/external effect>`
-5. `<response/event>`
+1. Maintainer khai báo canonical project và policy specs.
+2. CLI validate schema và semantic invariants.
+3. Runner chạy deterministic argv checks.
+4. Evidence ledger ghi repository/config hash, exit codes và logs.
+5. Adapters chỉ render policy mappings enforceable.
 
 ## Trust boundaries
 
@@ -60,9 +65,11 @@ Xem `docs/quality/invariants.md`.
 
 ## Deployment and rollback
 
-`<Mô tả deployment order, compatibility window và rollback.>`
+CLI được phát hành dưới dạng binary đa nền tảng. Generated changes rollback bằng
+lock-aware clean hoặc revert commit đã áp dụng.
 
 ## Known risks and debt
 
-- `<risk>`
-- `<debt>`
+- Vendor security semantics thay đổi theo version và platform.
+- Một số required policies cần managed settings hoặc container enforcement.
+- Compatibility claims chỉ có giá trị cho versions trong registry.

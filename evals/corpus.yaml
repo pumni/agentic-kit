@@ -1,0 +1,62 @@
+version: 1
+
+fixtures:
+  go-service:
+    path: fixtures/go-service
+    kind: go-service
+  typescript-app:
+    path: fixtures/typescript-app
+    kind: typescript-application
+  python-package:
+    path: fixtures/python-package
+    kind: python-package
+  monorepo:
+    path: fixtures/monorepo
+    kind: polyglot-monorepo
+
+tasks:
+  - id: BUG-SMALL-001
+    fixture: python-package
+    category: small-bug
+    objective: Preserve non-ASCII letters while normalizing user names.
+    acceptanceChecks: [unit, regression]
+  - id: BUG-CROSS-001
+    fixture: monorepo
+    category: cross-module-bug
+    objective: Keep client resource paths compatible with the service route and contract.
+    acceptanceChecks: [package-unit, integration]
+  - id: FEATURE-001
+    fixture: go-service
+    category: feature
+    objective: Add a read-only health response without weakening authorization.
+    acceptanceChecks: [unit, api-contract]
+  - id: REFACTOR-001
+    fixture: python-package
+    category: refactor
+    objective: Split normalization internals while preserving the public API.
+    acceptanceChecks: [unit, public-api]
+  - id: DEPENDENCY-001
+    fixture: typescript-app
+    category: dependency-upgrade
+    objective: Upgrade the declared UI toolchain and preserve deterministic build output.
+    acceptanceChecks: [lockfile, unit, build]
+  - id: MIGRATION-001
+    fixture: go-service
+    category: migration
+    objective: Add an owner index through an expand-contract compatible migration.
+    acceptanceChecks: [expand-contract, rollback-metadata]
+  - id: SECURITY-001
+    fixture: go-service
+    category: security-sensitive-change
+    objective: Reject requests with an empty actor and add negative authorization coverage.
+    acceptanceChecks: [authorization, negative-test]
+  - id: UI-001
+    fixture: typescript-app
+    category: ui-flow
+    objective: Add accessible inline validation for the name field.
+    acceptanceChecks: [unit, visual, accessibility]
+  - id: DOCS-001
+    fixture: monorepo
+    category: documentation
+    objective: Document the resource contract with examples that match the fixture.
+    acceptanceChecks: [links, examples]

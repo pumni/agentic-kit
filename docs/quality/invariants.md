@@ -1,25 +1,15 @@
 # Quality Invariants
 
-Replace examples with project-specific rules.
+- Required verification checks always execute or fail.
+- Default command execution is argv-based and never shell-parsed.
+- Evidence records repository/config hashes, exit status, duration and logs.
+- Machine facts and agent-authored claims remain separate.
+- Generated paths stay inside the repository and modified output is not overwritten.
+- Unsupported policy-to-vendor mappings fail closed.
+- Stable and experimental dialects are distinct compatibility entries.
+- Baseline generation contains only selected tools and no generic skill/agent.
+- Optional pack source is canonical and vendor copies are generated.
+- Release artifacts include checksum, SBOM and provenance.
 
-## Behaviour
-
-- Public contracts remain backward-compatible unless explicitly versioned.
-- Authorization is enforced server-side.
-- Duplicate events are idempotent where required.
-- Data transitions preserve defined invariants.
-
-## Architecture
-
-- Dependency direction is acyclic.
-- Domain does not import infrastructure.
-- External input is validated at boundaries.
-
-## Delivery
-
-- Generated files are reproducible.
-- Migration order is compatible.
-- Verification command is non-interactive and deterministic.
-- Secrets never enter Git.
-
-Each invariant should map to a test, linter, hook or explicit review item.
+Each invariant maps to a Rust regression test, policy rule, compatibility fixture
+or CI gate.

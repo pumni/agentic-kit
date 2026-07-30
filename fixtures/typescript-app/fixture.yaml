@@ -1,0 +1,6 @@
+version: 1
+kind: typescript-application
+verification:
+  unit: ["pnpm", "test"]
+  build: ["pnpm", "build"]
+boundaries: [browser, api-client, accessibility]

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "testedDate": "2026-07-30",
+  "tools": {
+    "claude": {
+      "toolVersion": "2.1.220",
+      "configDialect": "project-settings",
+      "status": "supported",
+      "output": [".claude/settings.json", "CLAUDE.md"],
+      "capabilities": ["filesystem-sandbox", "permission-rules"],
+      "knownSemanticGaps": [
+        "project scope cannot enforce network.strictAllowlist",
+        "sandbox availability depends on platform"
+      ]
+    },
+    "codex": {
+      "toolVersion": "0.146.0",
+      "configDialect": "project-config-toml",
+      "status": "supported",
+      "output": [".codex/config.toml", "AGENTS.md"],
+      "capabilities": ["filesystem-sandbox", "network-sandbox", "approvals"],
+      "knownSemanticGaps": [
+        "workspace writes cannot distinguish destructive edits from ordinary edits"
+      ]
+    },
+    "opencode-stable": {
+      "toolVersion": "1.18.9",
+      "configDialect": "v1-permission",
+      "status": "supported",
+      "output": ["opencode.json"],
+      "capabilities": ["permission-rules"],
+      "knownSemanticGaps": ["no OS-level filesystem or egress enforcement"]
+    },
+    "opencode-v2": {
+      "toolVersion": "docs-only",
+      "configDialect": "v2-permissions",
+      "status": "experimental",
+      "output": ["opencode.json"],
+      "capabilities": ["ordered-permission-rules"],
+      "knownSemanticGaps": ["beta dialect", "no OS-level filesystem or egress enforcement"]
+    }
+  }
+}

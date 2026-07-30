@@ -1,0 +1,5 @@
+version: 1
+kind: python-package
+verification:
+  unit: ["python", "-m", "pytest"]
+boundaries: [public-api, serialization]

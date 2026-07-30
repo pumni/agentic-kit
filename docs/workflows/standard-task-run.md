@@ -38,4 +38,6 @@ Deterministic CI, human decision and merge policy.
 
 ## 9. Capture learning
 
-Convert recurring problems into docs, tests, lint, hooks, skills or permission boundaries.
+Convert recurring problems into canonical specs, tests, lint rules or
+project-specific optional packs. Add a skill only when evaluation demonstrates a
+measurable improvement.

@@ -1,0 +1,6 @@
+version: 1
+kind: polyglot-monorepo
+verification:
+  unit: ["turbo", "run", "test"]
+  integration: ["turbo", "run", "integration"]
+boundaries: [packages, service-contracts, generated-artifacts]

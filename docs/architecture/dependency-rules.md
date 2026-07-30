@@ -1,33 +1,18 @@
 # Dependency Rules
 
-## Allowed direction
+Agentic Kit không áp đặt architecture style lên project đích. Trong source của kit:
 
-```text
-transport/UI
-→ application
-→ domain
+- `spec` và `policy` sở hữu canonical data models;
+- `runner` chỉ thực thi structured argv và không phụ thuộc vendor adapter;
+- `evidence` chỉ ghi machine facts và agent claims tách biệt;
+- adapters phụ thuộc canonical specs, không adapter nào phụ thuộc adapter khác;
+- `render` sở hữu generated-file safety và path containment;
+- `migrate` chỉ đọc legacy input như dữ liệu, không source hoặc execute;
+- optional packs được author một lần và chỉ adapter mới quyết định output path.
 
-infrastructure
-→ application/domain interfaces
-```
+Circular module dependency, shell execution trong default runner, hoặc
+vendor-specific field trong canonical policy đều là vi phạm.
 
-## Forbidden examples
-
-- Domain importing HTTP framework.
-- Service importing concrete database client.
-- UI reaching persistence directly.
-- Shared utility importing a feature package.
-- Circular package dependency.
-
-## Enforcement
-
-Replace the placeholder implementation in `scripts/check-architecture` with:
-
-- dependency-cruiser;
-- ArchUnit;
-- import-linter;
-- custom AST check;
-- workspace boundary rule;
-- another project-specific tool.
-
-Error messages should include a remediation path, not only “rule failed”.
+Project sử dụng kit phải tự khai báo component ownership, dependency/trust
+boundaries và generated artifacts thật của nó; kit không sinh Clean Architecture
+template mặc định.
