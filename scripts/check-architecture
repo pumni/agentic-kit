@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+# shellcheck source=scripts/lib/common.sh
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib/common.sh"
+
+if [[ -n "${ARCHITECTURE_COMMAND:-}" ]]; then
+  run_if_configured "Architecture checks" "${ARCHITECTURE_COMMAND}"
+  exit 0
+fi
+
+echo "No architecture checker configured."
+echo "Set ARCHITECTURE_COMMAND in scripts/project-commands.conf."

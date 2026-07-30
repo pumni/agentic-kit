@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+# shellcheck source=scripts/lib/common.sh
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib/common.sh"
+
+if [[ "$#" -ne 1 ]]; then
+  echo "Usage: ./scripts/test-targeted <target>" >&2
+  exit 2
+fi
+
+target="$1"
+
+if [[ -z "${TARGETED_TEST_COMMAND:-}" ]]; then
+  echo "TARGETED_TEST_COMMAND is not configured in scripts/project-commands.conf." >&2
+  exit 2
+fi
+
+section "Targeted test: ${target}"
+printf '+ %s %q\n' "${TARGETED_TEST_COMMAND}" "${target}"
+bash -lc "${TARGETED_TEST_COMMAND} \"\$1\"" _ "${target}"

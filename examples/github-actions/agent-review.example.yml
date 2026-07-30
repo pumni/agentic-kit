@@ -1,0 +1,24 @@
+# Example only. Move into .github/workflows after selecting a provider,
+# pinning action versions, defining minimum permissions and reviewing
+# how repository content is sent to the agent.
+
+name: Agent Review Advisory
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  advisory-review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          echo "Invoke a pinned, reviewed agent integration here."
+          echo "Treat output as advisory until evaluated on your task corpus."

@@ -1,0 +1,46 @@
+name: Agent-ready engineering task
+description: Define an implementation task with scope, evidence and risk
+title: "[Task]: "
+labels: ["agent-ready"]
+body:
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Outcome
+      description: What observable result must exist?
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and non-goals
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Constraints
+  - type: dropdown
+    id: risk
+    attributes:
+      label: Risk
+      options:
+        - A — local and reversible
+        - B — normal functional change
+        - C — high-risk architecture/data/security
+        - D — external or irreversible
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Required evidence
+      description: Tests, commands, screenshots, migration checks, or other proof.
+    validations:
+      required: true

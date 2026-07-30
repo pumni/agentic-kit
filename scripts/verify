@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+# shellcheck source=scripts/lib/common.sh
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib/common.sh"
+
+if [[ -n "${FULL_VERIFY_COMMAND:-}" ]]; then
+  run_if_configured "Full project verification" "${FULL_VERIFY_COMMAND}"
+else
+  run_if_configured "Format check" "${FORMAT_CHECK_COMMAND:-}"
+  run_if_configured "Lint" "${LINT_COMMAND:-}"
+  run_if_configured "Typecheck" "${TYPECHECK_COMMAND:-}"
+  run_if_configured "Architecture" "${ARCHITECTURE_COMMAND:-}"
+  run_if_configured "Unit tests" "${UNIT_TEST_COMMAND:-}"
+  run_if_configured "Integration tests" "${INTEGRATION_TEST_COMMAND:-}"
+  run_if_configured "Build" "${BUILD_COMMAND:-}"
+fi
+
+section "Git whitespace"
+git -C "${ROOT_DIR}" diff --check
+
+echo "Verification completed."

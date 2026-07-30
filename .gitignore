@@ -1,0 +1,29 @@
+# Agent-local state
+.claude/settings.local.json
+.claude/worktrees/
+.codex/local/
+.opencode/local/
+.agent-runs/
+.worktrees/
+
+# Secrets
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+
+# Common build/cache
+node_modules/
+.venv/
+venv/
+__pycache__/
+target/
+dist/
+build/
+coverage/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.turbo/

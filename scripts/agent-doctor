@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+# shellcheck source=scripts/lib/common.sh
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib/common.sh"
+
+failures=0
+
+section "Repository"
+if git -C "${ROOT_DIR}" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  git -C "${ROOT_DIR}" status --short --branch
+else
+  echo "Not currently inside a Git worktree."
+  failures=$((failures + 1))
+fi
+
+section "Required starter files"
+for file in AGENTS.md ARCHITECTURE.md scripts/project-commands.conf; do
+  if [[ -f "${ROOT_DIR}/${file}" ]]; then
+    echo "OK: ${file}"
+  else
+    echo "MISSING: ${file}"
+    failures=$((failures + 1))
+  fi
+done
+
+section "Command configuration"
+if grep -Eq '="[[:space:]]*"' "${COMMANDS_FILE}"; then
+  echo "Some commands are still empty in scripts/project-commands.conf."
+  echo "This is allowed during initial setup, but verification will skip those stages."
+else
+  echo "All command slots are populated."
+fi
+
+section "Secret hygiene"
+tracked_secrets="$(git -C "${ROOT_DIR}" ls-files 2>/dev/null | grep -E '(^|/)(\.env($|\.)|secrets/)|\.(pem|key)$' || true)"
+if [[ -n "${tracked_secrets}" ]]; then
+  echo "Potential secret files are tracked:"
+  echo "${tracked_secrets}"
+  failures=$((failures + 1))
+else
+  echo "No obvious secret filenames are tracked."
+fi
+
+section "Result"
+if [[ "${failures}" -gt 0 ]]; then
+  echo "Doctor found ${failures} blocking issue(s)." >&2
+  exit 1
+fi
+echo "Environment baseline looks usable."

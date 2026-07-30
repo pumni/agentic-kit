@@ -1,0 +1,301 @@
+{
+  "name": "agentic-kit",
+  "version": "1.0.0",
+  "generated": "2026-07-30",
+  "managed_file_count": 73,
+  "total_files_including_manifest": 74,
+  "files": [
+    {
+      "path": ".claude/agents/explorer.md",
+      "bytes": 462
+    },
+    {
+      "path": ".claude/agents/reviewer.md",
+      "bytes": 543
+    },
+    {
+      "path": ".claude/agents/security-reviewer.md",
+      "bytes": 634
+    },
+    {
+      "path": ".claude/hooks/guard_commands.py",
+      "bytes": 1623
+    },
+    {
+      "path": ".claude/settings.json",
+      "bytes": 892
+    },
+    {
+      "path": ".claude/skills/bug-fix/SKILL.md",
+      "bytes": 655
+    },
+    {
+      "path": ".claude/skills/database-migration/SKILL.md",
+      "bytes": 581
+    },
+    {
+      "path": ".claude/skills/feature-delivery/SKILL.md",
+      "bytes": 543
+    },
+    {
+      "path": ".claude/skills/pr-review/SKILL.md",
+      "bytes": 548
+    },
+    {
+      "path": ".codex/agents/explorer.toml",
+      "bytes": 471
+    },
+    {
+      "path": ".codex/agents/reviewer.toml",
+      "bytes": 515
+    },
+    {
+      "path": ".codex/agents/security-reviewer.toml",
+      "bytes": 506
+    },
+    {
+      "path": ".codex/config.toml",
+      "bytes": 501
+    },
+    {
+      "path": ".codex/skills/bug-fix/SKILL.md",
+      "bytes": 655
+    },
+    {
+      "path": ".codex/skills/database-migration/SKILL.md",
+      "bytes": 581
+    },
+    {
+      "path": ".codex/skills/feature-delivery/SKILL.md",
+      "bytes": 543
+    },
+    {
+      "path": ".codex/skills/pr-review/SKILL.md",
+      "bytes": 548
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/agent-task.yml",
+      "bytes": 1140
+    },
+    {
+      "path": ".github/PULL_REQUEST_TEMPLATE.md",
+      "bytes": 304
+    },
+    {
+      "path": ".github/workflows/verify.yml",
+      "bytes": 412
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 323
+    },
+    {
+      "path": ".opencode/agents/reviewer.md",
+      "bytes": 542
+    },
+    {
+      "path": ".opencode/agents/security-auditor.md",
+      "bytes": 515
+    },
+    {
+      "path": ".opencode/commands/prepare-task.md",
+      "bytes": 310
+    },
+    {
+      "path": ".opencode/commands/review-diff.md",
+      "bytes": 323
+    },
+    {
+      "path": ".opencode/skills/bug-fix/SKILL.md",
+      "bytes": 655
+    },
+    {
+      "path": ".opencode/skills/database-migration/SKILL.md",
+      "bytes": 581
+    },
+    {
+      "path": ".opencode/skills/feature-delivery/SKILL.md",
+      "bytes": 543
+    },
+    {
+      "path": ".opencode/skills/pr-review/SKILL.md",
+      "bytes": 548
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 3084
+    },
+    {
+      "path": "ARCHITECTURE.md",
+      "bytes": 1193
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 236
+    },
+    {
+      "path": "CLAUDE.md",
+      "bytes": 621
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "bytes": 810
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1056
+    },
+    {
+      "path": "Makefile",
+      "bytes": 183
+    },
+    {
+      "path": "README.md",
+      "bytes": 3137
+    },
+    {
+      "path": "SECURITY.md",
+      "bytes": 902
+    },
+    {
+      "path": "docs/REPORT.md",
+      "bytes": 4528
+    },
+    {
+      "path": "docs/agent-guide.md",
+      "bytes": 1105
+    },
+    {
+      "path": "docs/architecture/dependency-rules.md",
+      "bytes": 667
+    },
+    {
+      "path": "docs/architecture/system-context.md",
+      "bytes": 489
+    },
+    {
+      "path": "docs/decisions/ADR_TEMPLATE.md",
+      "bytes": 235
+    },
+    {
+      "path": "docs/development/local-setup.md",
+      "bytes": 406
+    },
+    {
+      "path": "docs/development/migrations.md",
+      "bytes": 574
+    },
+    {
+      "path": "docs/development/testing.md",
+      "bytes": 773
+    },
+    {
+      "path": "docs/plans/PLAN_TEMPLATE.md",
+      "bytes": 378
+    },
+    {
+      "path": "docs/plans/README.md",
+      "bytes": 262
+    },
+    {
+      "path": "docs/plans/active/.gitkeep",
+      "bytes": 0
+    },
+    {
+      "path": "docs/plans/completed/.gitkeep",
+      "bytes": 0
+    },
+    {
+      "path": "docs/plans/debt/.gitkeep",
+      "bytes": 0
+    },
+    {
+      "path": "docs/quality/evaluation.md",
+      "bytes": 656
+    },
+    {
+      "path": "docs/quality/invariants.md",
+      "bytes": 683
+    },
+    {
+      "path": "docs/runbooks/agent-task-run.md",
+      "bytes": 532
+    },
+    {
+      "path": "docs/security/agent-threat-model.md",
+      "bytes": 905
+    },
+    {
+      "path": "docs/workflows/multi-agent.md",
+      "bytes": 750
+    },
+    {
+      "path": "docs/workflows/standard-task-run.md",
+      "bytes": 841
+    },
+    {
+      "path": "examples/github-actions/agent-review.example.yml",
+      "bytes": 634
+    },
+    {
+      "path": "opencode.json",
+      "bytes": 1067
+    },
+    {
+      "path": "scripts/agent-doctor",
+      "bytes": 1451
+    },
+    {
+      "path": "scripts/bootstrap",
+      "bytes": 234
+    },
+    {
+      "path": "scripts/check-architecture",
+      "bytes": 387
+    },
+    {
+      "path": "scripts/create-worktree",
+      "bytes": 913
+    },
+    {
+      "path": "scripts/lib/common.sh",
+      "bytes": 695
+    },
+    {
+      "path": "scripts/project-commands.conf",
+      "bytes": 437
+    },
+    {
+      "path": "scripts/test-targeted",
+      "bytes": 554
+    },
+    {
+      "path": "scripts/verify",
+      "bytes": 778
+    },
+    {
+      "path": "skills/bug-fix/SKILL.md",
+      "bytes": 655
+    },
+    {
+      "path": "skills/database-migration/SKILL.md",
+      "bytes": 581
+    },
+    {
+      "path": "skills/feature-delivery/SKILL.md",
+      "bytes": 543
+    },
+    {
+      "path": "skills/pr-review/SKILL.md",
+      "bytes": 548
+    },
+    {
+      "path": "templates/AGENT_HANDOFF.md",
+      "bytes": 243
+    },
+    {
+      "path": "templates/TASK.md",
+      "bytes": 255
+    }
+  ]
+}
